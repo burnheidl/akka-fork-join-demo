@@ -2,15 +2,16 @@ package com.dynatrace.stefanhauser.demoapps.akkaforkjoin;
 
 import akka.dispatch.forkjoin.ForkJoinPool;
 
-public class Demo implements Runnable {
+public class Demo {
 
     public static void main(String[] args) throws InterruptedException {
         Demo d = new Demo();
-        d.run();
+        d.runInternal();
+        System.out.println("sleeping");
         Thread.sleep(10_000L);
     }
 
-    public void run(){
+    public void runInternal(){
         CustomRecursiveAction action = new CustomRecursiveAction("abcdefghijklmnopqrstuvwxyz".repeat(10));
         ForkJoinPool commonPool = ForkJoinPool.commonPool();
         commonPool.execute(action);

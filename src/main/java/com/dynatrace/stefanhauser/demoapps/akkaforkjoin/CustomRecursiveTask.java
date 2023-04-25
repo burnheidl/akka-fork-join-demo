@@ -38,7 +38,7 @@ public class CustomRecursiveTask extends RecursiveTask<Integer> {
         return dividedTasks;
     }
 
-    private Integer processing(int[] arr) {
+    public Integer processing(int[] arr) {
         return Arrays.stream(arr)
                 .filter(a -> a > 10 && a < 27)
                 .map(a -> a * 10)

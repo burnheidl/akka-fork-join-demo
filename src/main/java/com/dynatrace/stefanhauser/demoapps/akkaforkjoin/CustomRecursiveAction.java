@@ -40,7 +40,7 @@ public class CustomRecursiveAction extends RecursiveAction {
         return subtasks;
     }
 
-    private void processing(String work) {
+    public void processing(String work) {
         String result = work.toUpperCase();
         logger.info("This result - (" + result + ") - was processed by "
                 + Thread.currentThread().getName());
