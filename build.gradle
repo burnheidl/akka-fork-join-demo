@@ -1,0 +1,11 @@
+apply plugin: 'java'
+apply plugin: 'maven-publish'
+
+repositories {
+    maven { url repositoryBaseURL + '/testautomation-ext-local' }
+    maven { url repositoryBaseURL + '/jcenter' }
+}
+
+dependencies {
+	implementation group: 'com.typesafe.akka', name: 'akka-actor', version: '2.5.32'
+}
