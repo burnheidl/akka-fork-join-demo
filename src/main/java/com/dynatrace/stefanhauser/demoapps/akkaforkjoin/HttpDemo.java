@@ -32,7 +32,7 @@ public class HttpDemo {
                     .setContextPath("/")
                     .setDeploymentName("test.war")
                     .addServlets(
-                            Servlets.servlet("AkkaForkJoinDemoServlet", AkkaForkJoinDemoServlet.class).addMapping("*.akka").addMapping("*.forkjoin")
+                            Servlets.servlet("CustomRecursiveActionDemoServlet", CustomRecursiveActionDemoServlet.class).addMapping("*.recursiveaction")
                     );
             DeploymentManager manager = Servlets.defaultContainer().addDeployment(deploymentInfo);
 
