@@ -5,18 +5,18 @@ import akka.dispatch.forkjoin.RecursiveAction;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.logging.Logger;
 
 public class CustomRecursiveAction extends RecursiveAction {
 
     private String workload = "";
+    private final Consumer<String> callbackConsumer;
     private static final int THRESHOLD = 4;
 
-    private static Logger logger =
-            Logger.getAnonymousLogger();
-
-    public CustomRecursiveAction(String workload) {
+    public CustomRecursiveAction(String workload, Consumer<String> callbackConsumer) {
         this.workload = workload;
+        this.callbackConsumer = callbackConsumer;
     }
 
     @Override
@@ -34,15 +34,16 @@ public class CustomRecursiveAction extends RecursiveAction {
         String partOne = workload.substring(0, workload.length() / 2);
         String partTwo = workload.substring(workload.length() / 2, workload.length());
 
-        subtasks.add(new CustomRecursiveAction(partOne));
-        subtasks.add(new CustomRecursiveAction(partTwo));
+        subtasks.add(new CustomRecursiveAction(partOne, callbackConsumer));
+        subtasks.add(new CustomRecursiveAction(partTwo, callbackConsumer));
 
         return subtasks;
     }
 
     public void processing(String work) {
-        String result = work.toUpperCase();
-        logger.info("This result - (" + result + ") - was processed by "
-                + Thread.currentThread().getName());
+        final String threadName = Thread.currentThread().getName();
+        final String msg = threadName + ": processing '" + work + "'";
+        callbackConsumer.accept(msg);
+        System.out.println(msg);
     }
 }

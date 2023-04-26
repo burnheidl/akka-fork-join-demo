@@ -12,7 +12,7 @@ public class Demo {
     }
 
     public void runInternal(){
-        CustomRecursiveAction action = new CustomRecursiveAction("abcdefghijklmnopqrstuvwxyz".repeat(10));
+        CustomRecursiveAction action = new CustomRecursiveAction("abcdefghijklmnopqrstuvwxyz".repeat(10), System.out::println);
         ForkJoinPool commonPool = ForkJoinPool.commonPool();
         commonPool.execute(action);
         action.join();
