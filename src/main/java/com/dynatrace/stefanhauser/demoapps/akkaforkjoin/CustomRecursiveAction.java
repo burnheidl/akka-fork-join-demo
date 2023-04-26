@@ -6,7 +6,6 @@ import akka.dispatch.forkjoin.RecursiveAction;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.logging.Logger;
 
 public class CustomRecursiveAction extends RecursiveAction {
 
