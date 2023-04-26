@@ -8,4 +8,8 @@ repositories {
 
 dependencies {
 	compile("com.typesafe.akka:akka-actor_2.12:2.5.32")
+
+    compile("io.undertow:undertow-core:2.3.0.Final")
+    compile("io.undertow:undertow-servlet:2.3.0.Final")
+
 }
