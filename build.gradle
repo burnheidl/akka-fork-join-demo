@@ -13,4 +13,6 @@ dependencies {
     compile("io.undertow:undertow-servlet:2.3.0.Final")
     compile("org.apache.httpcomponents:httpclient:4.5.5")
     compile("org.apache.httpcomponents:httpmime:4.5.5")
+
+    compile("com.google.guava:guava:31.1-jre")
 }

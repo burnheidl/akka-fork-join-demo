@@ -32,7 +32,8 @@ public class HttpDemo {
                     .setContextPath("/")
                     .setDeploymentName("test.war")
                     .addServlets(
-                            Servlets.servlet("CustomRecursiveActionDemoServlet", CustomRecursiveActionDemoServlet.class).addMapping("*.recursiveaction")
+                            Servlets.servlet("CustomRecursiveActionDemoServlet", CustomRecursiveActionDemoServlet.class).addMapping("*.recursiveaction"),
+                            Servlets.servlet("CustomRecursiveTaskDemoServlet", CustomRecursiveTaskDemoServlet.class).addMapping("*.recursivetask")
                     );
             DeploymentManager manager = Servlets.defaultContainer().addDeployment(deploymentInfo);
 
