@@ -7,6 +7,8 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 import java.io.Writer;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 public class CustomRecursiveActionDemoServlet extends HttpServlet {
 
@@ -18,6 +20,10 @@ public class CustomRecursiveActionDemoServlet extends HttpServlet {
         CustomRecursiveAction action = new CustomRecursiveAction("abcdefghijklmnopqrstuvwxyz".repeat(10), str -> {
             try {
                 w.write("<p>" + str + "</p>\n");
+                URL url = new URL("http://www.example.com/");
+                HttpURLConnection huc = (HttpURLConnection) url.openConnection();
+                huc.disconnect();
+
             } catch (Exception ex) {
                 throw new RuntimeException(ex);
             }
